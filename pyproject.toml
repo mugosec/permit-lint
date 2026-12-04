@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "permit-lint"
+version = "1.0.0"
+description = "Zero-dependency Solidity security linter for EIP-2612 permit front-running, signature replay, arbitrary from, and fee-on-transfer bugs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "mugosec"}]
+keywords = ["solidity", "web3", "smart-contracts", "security", "eip-2612", "sarif", "defi", "devsecops"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+permit-lint = "permit_lint.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mugosec/permit-lint"
+Repository = "https://github.com/mugosec/permit-lint"
+Issues = "https://github.com/mugosec/permit-lint/issues"
+
+[tool.setuptools.packages.find]
+include = ["permit_lint*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

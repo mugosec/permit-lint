@@ -1,0 +1,48 @@
+name: "permit-lint"
+description: "Zero-dependency Solidity security linter for EIP-2612 permits, signatures, and token accounting"
+author: "mugosec"
+
+inputs:
+  path:
+    description: "Solidity file or repository path to scan"
+    required: false
+    default: "."
+  format:
+    description: "Output format: terminal, json, or sarif"
+    required: false
+    default: "terminal"
+  severity:
+    description: "Minimum severity threshold (CRITICAL, HIGH, MEDIUM, LOW)"
+    required: false
+    default: "LOW"
+  fail-on:
+    description: "Minimum severity that fails CI (CRITICAL, HIGH, MEDIUM, LOW, NONE)"
+    required: false
+    default: "HIGH"
+  sarif-file:
+    description: "File path to save SARIF output when format=sarif"
+    required: false
+    default: "permit-lint.sarif"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install permit-lint
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+    - name: Run permit-lint
+      shell: bash
+      run: |
+        if [ "${{ inputs.format }}" = "sarif" ]; then
+          set +e
+          permit-lint scan "${{ inputs.path }}" --format sarif --severity "${{ inputs.severity }}" --fail-on "${{ inputs.fail-on }}" > "${{ inputs.sarif-file }}"
+          CODE=$?
+          set -e
+          exit $CODE
+        else
+          permit-lint scan "${{ inputs.path }}" --format "${{ inputs.format }}" --severity "${{ inputs.severity }}" --fail-on "${{ inputs.fail-on }}" --no-color
+        fi

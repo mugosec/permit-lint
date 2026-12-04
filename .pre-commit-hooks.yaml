@@ -1,0 +1,7 @@
+- id: permit-lint
+  name: permit-lint (Solidity Permit & Signature Check)
+  description: Audit Solidity contracts for permit front-running, signature replay, arbitrary from, and token accounting flaws
+  entry: permit-lint scan . --fail-on HIGH
+  language: python
+  types: [solidity]
+  pass_filenames: false
