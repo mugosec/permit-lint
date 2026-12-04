@@ -68,6 +68,30 @@ permit-lint scan examples/VulnerableVault.sol
 permit-lint scan examples/SecureVault.sol
 ```
 
+```text
+$ permit-lint scan examples/VulnerableVault.sol --no-color
+
+  permit-lint v1.0.0 · mugosec · github.com/mugosec/permit-lint
+
+  Target            : examples/VulnerableVault.sol
+  Solidity files    : 1 (3 functions analyzed)
+
+  [CRITICAL] PL-002 Unprotected EIP-2612 permit() Front-Running DoS [SWC-114 / CWE-362]
+    Location    : VulnerableVault.sol:29 (in depositWithPermit)
+    Evidence    : token.permit(from, address(this), amount, deadline, v, r, s);
+
+  [CRITICAL] PL-005 Arbitrary 'from' Parameter Passed to transferFrom [SWC-105 / CWE-284]
+    Location    : VulnerableVault.sol:30 (in depositWithPermit)
+    Evidence    : token.transferFrom(from, address(this), amount);
+
+  [CRITICAL] PL-001 Unchecked ecrecover Zero-Address Return [SWC-117 / CWE-347]
+    Location    : VulnerableVault.sol:37 (in claimSigned)
+    Evidence    : address signer = ecrecover(hash, v, r, s);
+  ...
+  ------------------------------------------------------------
+  Findings: 13 (CRITICAL=5, HIGH=5, MEDIUM=2, LOW=1) in 0.013s
+```
+
 ---
 
 ## Quickstart
